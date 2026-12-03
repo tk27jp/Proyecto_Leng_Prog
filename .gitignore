@@ -1,0 +1,18 @@
+# Aquí están las contraseñas cifradas de los usuarios, la clave secreta de las sesiones,
+# el registro de auditoría y los datos de los estudiantes.
+datos/
+
+# --- Archivos que genera Python o el editor ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+
+# --- Otros ---
+*.log
+*.antes
+*.zip
+verificar_archivos.py

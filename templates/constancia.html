@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constancia de matrícula {{ codigo }}</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='constancia.css') }}">
+</head>
+<body>
+  <div class="acciones-pagina no-imprimir">
+    <a class="boton claro" href="/">Volver al sistema</a>
+    <button type="button" class="boton" id="btn-imprimir">Imprimir o guardar como PDF</button>
+  </div>
+
+  <article class="hoja">
+    <header class="membrete">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="Escudo de la institución educativa">
+      <div>
+        <h1>{{ colegio }}</h1>
+        <p>{{ ubicacion }}</p>
+      </div>
+    </header>
+
+    <h2 class="titulo">Constancia de matrícula</h2>
+    <p class="numero">N.° {{ codigo }}</p>
+
+    <p class="cuerpo">
+      La dirección de la {{ colegio }} deja constancia de que el(la) estudiante
+      <strong>{{ apellidos }}, {{ nombres }}</strong>, identificado(a) con DNI N.° <strong>{{ dni }}</strong>,
+      se encuentra matriculado(a) en el año académico <strong>{{ anio }}</strong>, en el
+      <strong>{{ grado }}.° grado</strong> de educación <strong>{{ nivel|lower }}</strong>,
+      sección <strong>{{ seccion }}</strong>.
+    </p>
+
+    <dl class="datos">
+      <div><dt>Código de matrícula</dt><dd>{{ codigo }}</dd></div>
+      <div><dt>Fecha de matrícula</dt><dd>{{ fecha_matricula }}</dd></div>
+      <div><dt>Apoderado</dt><dd>{{ apoderado }}</dd></div>
+      <div><dt>Estado</dt><dd>Activa</dd></div>
+    </dl>
+
+    <p class="cuerpo">Se expide la presente a solicitud del interesado, para los fines que estime conveniente.</p>
+    <p class="lugar-fecha">{{ ciudad }}, {{ fecha_emision }}</p>
+
+    <div class="firmas">
+      <div class="firma"><span class="linea"></span>Secretaría</div>
+      <div class="firma"><span class="linea"></span>Dirección</div>
+    </div>
+    <p class="pie">Documento emitido desde el Sistema de matrícula. Válido con firma y sello de la institución.</p>
+  </article>
+  <script src="{{ url_for('static', filename='constancia.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de matrícula - I.E. 88336 - Gastón Vidal Porturas</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="Escudo de la I.E. 88336 Gastón Vidal Porturas">
+      <div class="marca-texto">
+        <strong>Sistema de matrícula</strong>
+        <span id="colegio">I.E. 88336 - Gastón Vidal Porturas</span>
+      </div>
+    </div>
+    <div class="usuario">
+      <span id="usuario-info"></span>
+      <button type="button" id="btn-salir" class="btn secundario">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <nav class="pestanas" aria-label="Secciones">
+    <button type="button" class="pestana activa" data-vista="inicio">Inicio</button>
+    <button type="button" class="pestana" data-vista="estudiantes">Estudiantes</button>
+    <button type="button" class="pestana" data-vista="matriculas">Matrículas</button>
+    <button type="button" class="pestana" data-vista="reportes">Reportes</button>
+  </nav>
+
+  <main>
+    <!-- ============ INICIO ============ -->
+    <section id="vista-inicio" class="vista">
+      <div class="cabecera-vista">
+        <h2>Inicio</h2>
+        <p id="panel-subtitulo">Resumen de la matrícula del año académico.</p>
+      </div>
+      <div class="indicadores" id="panel-indicadores"></div>
+      <div class="rejilla" id="panel-niveles"></div>
+      <div class="tarjeta">
+        <h3>Últimas matrículas</h3>
+        <div class="tabla-contenedor">
+          <table>
+            <thead><tr><th>Código</th><th>Estudiante</th><th>Nivel</th><th>Grado</th><th>Sección</th><th>Fecha</th></tr></thead>
+            <tbody id="panel-ultimas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ESTUDIANTES ============ -->
+    <section id="vista-estudiantes" class="vista" hidden>
+      <div class="cabecera-vista">
+        <h2>Estudiantes</h2>
+        <p>Registro de alumnos con los datos de su apoderado.</p>
+      </div>
+      <div class="herramientas filtros">
+        <label class="busqueda">Buscar
+          <input id="est-buscar" type="search" maxlength="60" placeholder="DNI, nombre o apellido" aria-label="Buscar estudiante">
+        </label>
+        <label>Año <input id="est-anio" type="number" min="2000" max="2100"></label>
+        <div class="grupo-nivel">Nivel <div class="subpestanas" id="est-niveles"></div></div>
+        <label>Grado <select id="est-grado"></select></label>
+        <label>Sección <select id="est-seccion"></select></label>
+        <a id="est-nomina" class="btn secundario desactivado" href="#" aria-disabled="true"
+           title="Elija nivel, grado y sección para descargar la nómina del aula">Nómina en Excel</a>
+        <button type="button" id="est-nuevo" class="btn solo-secretaria">Nuevo estudiante</button>
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>DNI</th><th>Apellidos</th><th>Nombres</th><th>Edad</th><th>Nivel</th><th>Grado</th><th>Sección</th><th>Apoderado</th><th>Teléfono</th><th class="acciones-col solo-secretaria">Acciones</th></tr></thead>
+          <tbody id="est-cuerpo"></tbody>
+        </table>
+      </div>
+      <div class="paginacion" id="est-paginacion"></div>
+    </section>
+
+    <!-- ============ MATRÍCULAS ============ -->
+    <section id="vista-matriculas" class="vista" hidden>
+      <div class="cabecera-vista">
+        <h2>Matrículas</h2>
+        <p>Filtre por año, nivel, grado, sección o estado.</p>
+      </div>
+      <div class="herramientas filtros">
+        <label>Año <input id="mat-anio" type="number" min="2000" max="2100"></label>
+        <label>Nivel <select id="mat-nivel"></select></label>
+        <label>Grado <select id="mat-grado"></select></label>
+        <label>Sección <select id="mat-seccion"></select></label>
+        <label>Estado <select id="mat-estado"></select></label>
+        <button type="button" id="mat-nuevo" class="btn solo-secretaria">Nueva matrícula</button>
+      </div>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Código</th><th>Estudiante</th><th>Apoderado</th><th>Nivel</th><th>Grado</th><th>Sección</th><th>Año</th><th>Estado</th><th class="acciones-col solo-secretaria">Acciones</th></tr></thead>
+          <tbody id="mat-cuerpo"></tbody>
+        </table>
+      </div>
+      <div class="paginacion" id="mat-paginacion"></div>
+    </section>
+
+    <!-- ============ REPORTES ============ -->
+    <section id="vista-reportes" class="vista" hidden>
+      <div class="cabecera-vista">
+        <h2>Reportes</h2>
+        <p>Vacantes, resumen y estadísticas de matrícula por año.</p>
+      </div>
+      <div class="herramientas">
+        <div class="subpestanas">
+          <button type="button" class="subpestana activa" data-reporte="vacantes">Vacantes</button>
+          <button type="button" class="subpestana" data-reporte="resumen">Resumen</button>
+          <button type="button" class="subpestana" data-reporte="estadisticas">Estadísticas</button>
+          <button type="button" class="subpestana" data-reporte="logica">Consulta lógica</button>
+        </div>
+      </div>
+      <div class="herramientas filtros" id="rep-controles"></div>
+      <div id="rep-resultado"></div>
+    </section>
+  </main>
+
+  <!-- ============ DIÁLOGOS ============ -->
+  <dialog id="dlg-estudiante">
+    <form id="form-estudiante" novalidate>
+      <h2 id="dlg-est-titulo">Estudiante</h2>
+      <label>DNI <input name="dni" inputmode="numeric" maxlength="8" required></label>
+      <label>Nombres <input name="nombres" maxlength="60" required></label>
+      <label>Apellidos <input name="apellidos" maxlength="60" required></label>
+      <label>Fecha de nacimiento <input name="fecha_nacimiento" type="date" required></label>
+      <label>Dirección <input name="direccion" maxlength="120" required></label>
+      <label>Apoderado <input name="apoderado" maxlength="60" required></label>
+      <label>Teléfono del apoderado <input name="telefono" inputmode="numeric" maxlength="9" required></label>
+      <p class="mensaje-error" role="alert" hidden></p>
+      <div class="botones">
+        <button type="button" class="btn secundario" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-ficha">
+    <h2>Ficha del estudiante</h2>
+    <div id="ficha-contenido"></div>
+    <div class="botones"><button type="button" class="btn secundario" data-cerrar>Cerrar</button></div>
+  </dialog>
+
+  <dialog id="dlg-matricula">
+    <form id="form-matricula" novalidate>
+      <h2>Nueva matrícula</h2>
+      <label>DNI del estudiante <input name="dni" inputmode="numeric" maxlength="8" required></label>
+      <p class="ayuda" id="mat-estudiante-info">Escriba el DNI de un estudiante ya registrado.</p>
+      <label>Nivel <select name="nivel" required></select></label>
+      <label>Grado <select name="grado" required></select></label>
+      <label>Sección <select name="seccion" required></select></label>
+      <label>Año académico <input name="anio" type="number" min="2000" max="2100" required></label>
+      <p class="mensaje-error" role="alert" hidden></p>
+      <div class="botones">
+        <button type="button" class="btn secundario" data-cerrar>Cancelar</button>
+        <button type="submit" class="btn">Matricular</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-editar-matricula">
+    <form id="form-editar-matricula" novalidate>
+      <h2>Modificar matrícula <span id="edit-codigo"></span></h2>
+      <p class="ayuda" id="edit-resumen"></p>
+      <fieldset>
+        <legend>Cambiar nivel, grado o sección</legend>
+        <label>Nivel <select name="nivel"></select></label>
+        <label>Grado <select name="grado"></select></label>
+        <label>Sección <select name="seccion"></select></label>
+        <button type="submit" class="btn" data-accion="ubicacion">Guardar ubicación</button>
+      </fieldset>
+      <fieldset>
+        <legend>Cambiar estado</legend>
+        <label>Estado <select name="estado"></select></label>
+        <button type="submit" class="btn" data-accion="estado">Guardar estado</button>
+      </fieldset>
+      <p class="mensaje-error" role="alert" hidden></p>
+      <div class="botones"><button type="button" class="btn secundario" data-cerrar>Cerrar</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-confirmar">
+    <form method="dialog" id="form-confirmar">
+      <h2>Confirmar</h2>
+      <p id="confirmar-texto"></p>
+      <div class="botones">
+        <button type="submit" value="no" class="btn secundario">Cancelar</button>
+        <button type="submit" value="si" class="btn peligro">Eliminar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="avisos" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

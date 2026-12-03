@@ -1,0 +1,44 @@
+/* Constancia de matrícula: hoja A4 en pantalla y lista para imprimir */
+:root { --rojo: #b3121a; --rojo-oscuro: #7d0d13; --azul: #17566b; --texto: #1e2527; --gris: #5d6a6f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9dee0; color: var(--texto); font: 12pt/1.7 Georgia, "Times New Roman", serif; }
+
+.acciones-pagina { display: flex; justify-content: center; gap: .7rem; padding: 1rem; font: 15px system-ui, "Segoe UI", sans-serif; }
+.boton { background: var(--azul); color: #fff; border: 1px solid var(--azul); border-radius: 6px; padding: .55rem 1.2rem;
+  font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.boton.claro { background: #fff; color: var(--azul); border-color: #b9c4c8; }
+.boton:hover { filter: brightness(.92); }
+.boton:focus-visible { outline: 3px solid rgba(23, 86, 107, .4); outline-offset: 2px; }
+
+.hoja { width: 210mm; min-height: 297mm; margin: 0 auto 2rem; background: #fff; padding: 20mm 24mm;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .2); }
+
+.membrete { display: flex; align-items: center; gap: 1.2rem; padding-bottom: .9rem; border-bottom: 3px solid var(--rojo); }
+.membrete img { height: 26mm; width: auto; }
+.membrete h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; color: var(--rojo-oscuro); }
+.membrete p { margin: .2rem 0 0; color: var(--gris); font-size: 1rem; }
+
+.titulo { margin: 2.2rem 0 .2rem; text-align: center; font-size: 1.9rem; letter-spacing: .02em; color: var(--azul); }
+.numero { margin: 0 0 1.8rem; text-align: center; color: var(--gris); }
+.cuerpo { margin: 0 0 1.2rem; text-align: justify; }
+.cuerpo strong { color: #000; }
+
+.datos { margin: 1.6rem 0; border: 1px solid #c9d1d4; border-radius: 4px; }
+.datos div { display: grid; grid-template-columns: 11rem 1fr; padding: .45rem .9rem; border-bottom: 1px solid #e3e8ea; }
+.datos div:last-child { border-bottom: 0; }
+.datos dt { color: var(--gris); }
+.datos dd { margin: 0; font-weight: 700; }
+
+.lugar-fecha { margin: 2.2rem 0 0; text-align: right; }
+.firmas { display: flex; justify-content: space-around; gap: 2rem; margin-top: 4.5rem; text-align: center; }
+.firma { width: 60mm; }
+.firma .linea { display: block; border-top: 1px solid #000; margin-bottom: .3rem; }
+.pie { margin-top: 3rem; font-size: 9.5pt; text-align: center; color: var(--gris); }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .no-imprimir { display: none !important; }
+  .hoja { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 20mm 24mm; }
+}
+@media (max-width: 800px) { .hoja { width: auto; min-height: 0; margin: 0 .5rem 1rem; padding: 1.2rem; } .datos div { grid-template-columns: 1fr; } }

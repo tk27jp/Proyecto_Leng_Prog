@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>Iniciar sesión - Sistema de matrícula</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body class="pagina-login">
+  <aside class="login-lado">
+    <img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="Escudo de la I.E. 88336 Gastón Vidal Porturas">
+    <h2>{{ colegio }}</h2>
+    <p>Registro de estudiantes, matrículas y vacantes del colegio.</p>
+  </aside>
+
+  <main class="tarjeta-login">
+    <h1>Iniciar sesión</h1>
+    <p class="subtitulo">Ingrese con su usuario del sistema.</p>
+
+    <form id="form-login" autocomplete="on" novalidate>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" type="text" maxlength="30" autocomplete="username" required autofocus>
+
+      <label for="clave">Contraseña</label>
+      <input id="clave" name="clave" type="password" maxlength="128" autocomplete="current-password" required>
+
+      <p id="mensaje" class="mensaje-error" role="alert" hidden></p>
+      <button type="submit" class="btn" id="btn-entrar">Entrar</button>
+    </form>
+    <p class="nota">Acceso solo para personal autorizado. Las acciones quedan registradas.</p>
+  </main>
+  <script src="{{ url_for('static', filename='login.js') }}" defer></script>
+</body>
+</html>
