@@ -16,11 +16,17 @@ en Nuevo Chimbote. Lo hicimos para el curso **Lenguajes de Programación** (UTP)
 - **Reportes:** vacantes por grado y sección, resumen, estadísticas (NumPy) y consultas a las reglas de matrícula.
 - **Dos tipos de usuario:** *secretaría* (puede registrar, modificar y eliminar) y *dirección* (solo consulta y ve reportes).
 
-| Estudiantes | Constancia |
-|---|---|
-| ![Estudiantes](docs/captura-estudiantes.png) | !
-|-![Matriculas](docs/captura-matriculas.png)  | !
-[Constancia](docs/captura-constancia.png) |
+![Inicio de sesión](docs/captura-login.png)
+
+![Panel de inicio](docs/captura-inicio.png)
+
+![Estudiantes](docs/captura-estudiantes.png)
+
+![Matrículas](docs/captura-matriculas.png)
+
+![Constancia](docs/captura-constancia.png)
+
+![Reportes](docs/captura-reportes.png)
 
 ## Cómo ejecutarlo
 
